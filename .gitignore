@@ -1,0 +1,15 @@
+﻿.venv/
+.venv-1/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/secrets/
+*.db
+*.sqlite
+*.sqlite3
+.agents/
+.claude/
+.vscode/

@@ -1,0 +1,321 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #F1EFE6;
+  --paper-line: #DCD8C8;
+  --ink: #23291F;
+  --ink-soft: #5B5F53;
+  --hairline: #C9C4B4;
+  --brick: #8A3B2B;
+  --brick-soft: #F3E3DC;
+  --moss: #3E6B4F;
+  --moss-soft: #E4EBE0;
+
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a { color: var(--brick); }
+
+/* ------------------------------------------------------------------
+   Masthead
+   ------------------------------------------------------------------ */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.masthead__mark {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.masthead__setup {
+  background: none;
+  border: 1px solid var(--hairline);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.masthead__setup:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+.setup-panel {
+  max-width: 480px;
+  margin: 1rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.setup-panel label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.setup-panel input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.setup-panel__hint {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 0.5rem 0 0;
+}
+
+/* ------------------------------------------------------------------
+   Layout: exam script (main) + margin (annotations)
+   ------------------------------------------------------------------ */
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+.masthead, .setup-panel { grid-column: 1 / -1; }
+
+@media (min-width: 880px) {
+  body {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-content: start;
+  }
+}
+
+.script {
+  padding: 2.5rem 2rem 4rem;
+  max-width: 640px;
+}
+
+.margin {
+  padding: 2.5rem 1.75rem 4rem;
+  border-left: 1px solid var(--hairline);
+}
+
+@media (max-width: 879px) {
+  .margin { border-left: none; border-top: 1px solid var(--hairline); }
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+
+/* ------------------------------------------------------------------
+   Question section
+   ------------------------------------------------------------------ */
+.field-row { margin-bottom: 0.9rem; }
+
+.field-row label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 0.3rem;
+}
+
+select, input[type="text"] {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: #fff;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.or-divider {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin: 1rem 0 0.4rem;
+}
+
+/* ------------------------------------------------------------------
+   Answer section — ruled paper texture
+   ------------------------------------------------------------------ */
+.script__answer { margin-top: 2rem; }
+
+.script__answer label {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.8rem;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.8rem - 1px),
+    var(--paper-line) calc(1.8rem - 1px),
+    var(--paper-line) 1.8rem
+  );
+  background-attachment: local;
+  resize: vertical;
+}
+
+textarea:focus, select:focus, input:focus {
+  outline: 2px solid var(--brick);
+  outline-offset: 1px;
+}
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--brick);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: #742F22; }
+.btn-primary:disabled { background: var(--hairline); cursor: default; }
+
+.error-msg {
+  color: var(--brick);
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+/* ------------------------------------------------------------------
+   Rewrite section
+   ------------------------------------------------------------------ */
+.script__rewrite {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.script__rewrite p {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------
+   Margin annotations
+   ------------------------------------------------------------------ */
+.margin__empty p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.margin__score {
+  font-family: var(--serif);
+  margin-bottom: 1.5rem;
+}
+
+.margin__score span:first-child {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--brick);
+}
+
+.margin__score-label {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-left: 0.3rem;
+}
+
+.margin__subscores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.subscore {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.subscore strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.margin__block { margin-bottom: 1.5rem; }
+
+.margin__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+.margin__list li {
+  padding: 0.35rem 0 0.35rem 1.1rem;
+  border-left: 2px solid var(--hairline);
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.margin__list--good li { border-left-color: var(--moss); }
+.margin__list--bad li { border-left-color: var(--brick); }

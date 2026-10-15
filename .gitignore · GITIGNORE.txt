@@ -1,0 +1,6 @@
+.env
+interview_history.db
+__pycache__/
+*.pyc
+.venv/
+venv/
