@@ -7,3 +7,7 @@
 
 Files: `server.py` (Flask) · `evaluator.py` (Claude follow-ups + report) ·
 `questions.py` · `static/index.html` (the whole frontend).
+
+## Project Status
+
+Currently under development and continuously improving.
